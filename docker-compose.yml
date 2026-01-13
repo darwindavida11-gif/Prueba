@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # Tu aplicación Node.js
+  api-notas:
+    build: .
+    container_name: backend-notas
+    ports:
+      - "4000:4000"
+    environment:
+      # LE DECIMOS A TU APP DÓNDE ESTÁ FLARESOLVERR
+      - FLARESOLVERR_URL=http://flaresolverr:8191/v1
+    depends_on:
+      - flaresolverr
+    restart: always
+
+  # El servicio de FlareSolverr (Oficial)
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: solver-cf
+    environment:
+      - LOG_LEVEL=info
+      - TZ=America/Bogota
+    ports:
+      - "8191:8191" # Opcional: solo si quieres probarlo desde tu navegador local
+    restart: always
